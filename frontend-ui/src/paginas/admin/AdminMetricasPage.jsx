@@ -32,18 +32,22 @@ function rangoDe(periodo, desde, hasta) {
 
 /** Máximo de días para pedir la evolución diaria (una consulta por día) */
 const MAX_DIAS = 62;
+const MS_POR_DIA = 24 * 60 * 60 * 1000;
 
 /** Días (AAAA-MM-DD) entre dos fechas, ambas incluidas */
 function diasEntre(inicio, fin) {
   if (!inicio || !fin || inicio > fin) return [];
-  const dias = [];
-  const d = new Date(`${inicio}T12:00:00`);
+  const primero = new Date(`${inicio}T12:00:00`);
   const ultimo = new Date(`${fin}T12:00:00`);
-  while (d <= ultimo && dias.length <= MAX_DIAS) {
-    dias.push(fechaIso(d));
-    d.setDate(d.getDate() + 1);
-  }
-  return dias;
+  // El límite se calcula fuera del bucle: ninguna condición depende de una
+  // variable que deba modificarse en cada iteración.
+  const totalDias = Math.round((ultimo.getTime() - primero.getTime()) / MS_POR_DIA) + 1;
+  const cantidad = Math.min(totalDias, MAX_DIAS + 1);
+  return Array.from({ length: cantidad }, (_, i) => {
+    const dia = new Date(primero);
+    dia.setDate(dia.getDate() + i);
+    return fechaIso(dia);
+  });
 }
 
 const DIA_CORTO = (dia) => {
