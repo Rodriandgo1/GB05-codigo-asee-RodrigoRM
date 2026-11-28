@@ -387,8 +387,9 @@ export default function AdminPeliculasPage() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
                 <div className="admin-form-group">
-                  <label className="admin-label">Género Cinematográfico *</label>
+                  <label className="admin-label" htmlFor="peli-genero">Género Cinematográfico *</label>
                   <select
+                    id="peli-genero"
                     className="admin-select"
                     required
                     value={formData.genre}
