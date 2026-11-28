@@ -357,8 +357,23 @@ export default function AdminPeliculasPage() {
 
       {/* Modal CRUD: Añadir / Modificar Película */}
       {modalMode && (
-        <div className="admin-modal-backdrop" onClick={() => setModalMode(null)}>
-          <div className="admin-modal-content" onClick={(e) => e.stopPropagation()}>
+        <div className="admin-modal-backdrop">
+          <button
+            type="button"
+            aria-label="Cerrar ventana"
+            onClick={() => setModalMode(null)}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              padding: 0,
+              border: 0,
+              background: 'transparent',
+              cursor: 'default',
+            }}
+          />
+          <div className="admin-modal-content" style={{ position: 'relative', zIndex: 1 }}>
             <div className="admin-modal-header">
               <h2 className="admin-modal-title">
                 {modalMode === 'create' ? 'Nueva Película' : `Modificar: ${formData.title}`}
