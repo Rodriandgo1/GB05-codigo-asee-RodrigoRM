@@ -428,8 +428,9 @@ export default function AdminPeliculasPage() {
                 </div>
 
                 <div className="admin-form-group">
-                  <label className="admin-label">Clasificación por Edad *</label>
+                  <label className="admin-label" htmlFor="peli-edad">Clasificación por Edad *</label>
                   <select
+                    id="peli-edad"
                     className="admin-select"
                     required
                     value={formData.ageRating}
