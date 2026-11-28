@@ -27,5 +27,12 @@ export function obtenerTaquilla(filtros, token) {
  * -> { userId, recommendations: [{ movieId, title, matchScore, reason }] }
  */
 export function obtenerRecomendaciones(userId, token, limit = 4) {
-  return apiFetch(`/api/recommendations/users/${userId}`, { token, query: { limit } });
+  const idNumerico = Number(userId);
+  if (!Number.isInteger(idNumerico) || idNumerico <= 0) {
+    return Promise.reject(new Error('ID de usuario no válido'));
+  }
+  return apiFetch(`/api/recommendations/users/${encodeURIComponent(idNumerico)}`, {
+    token,
+    query: { limit },
+  });
 }
